@@ -1,0 +1,1205 @@
+html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>闺蜜感情测试 - 我们的友谊有多深？</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #ff7eb9;
+            --secondary-color: #a64dff;
+            --light-color: #ffe6f2;
+            --dark-color: #5a2d81;
+            --accent-color: #ff4d8d;
+            --text-color: #333;
+            --light-text: #666;
+        }
+        
+        body {
+            background-color: #f9f0ff;
+            background-image: radial-gradient(var(--light-color) 2px, transparent 2px);
+            background-size: 30px 30px;
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(166, 77, 255, 0.15);
+            overflow: hidden;
+            border: 1px solid rgba(255, 126, 185, 0.2);
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: pulse 20s infinite linear;
+        }
+        
+        @keyframes pulse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            position: relative;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .intro {
+            padding: 25px 30px;
+            text-align: center;
+            background-color: var(--light-color);
+            border-bottom: 2px dashed var(--primary-color);
+        }
+        
+        .intro p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--dark-color);
+        }
+        
+        .highlight {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .test-container {
+            padding: 30px;
+        }
+        
+        .progress-container {
+            margin-bottom: 30px;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 6px;
+        }
+        
+        .question-counter {
+            color: var(--accent-color);
+        }
+        
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .question-container.active {
+            display: block;
+        }
+        
+        .question-number {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        @media (min-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .option {
+            padding: 18px 20px;
+            background-color: white;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 126, 185, 0.2);
+        }
+        
+        .option.selected {
+            border-color: var(--secondary-color);
+            background-color: rgba(166, 77, 255, 0.08);
+            color: var(--dark-color);
+        }
+        
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-letter {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-prev {
+            background-color: #f0f0f0;
+            color: var(--light-text);
+        }
+        
+        .btn-prev:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .btn-next {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 126, 185, 0.4);
+        }
+        
+        .btn-next:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 126, 185, 0.6);
+        }
+        
+        .btn-submit {
+            background: linear-gradient(to right, #ff4d8d, #ff2e7a);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 141, 0.4);
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 141, 0.6);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        
+        .btn i {
+            margin: 0 8px;
+        }
+        
+        .result-container {
+            display: none;
+            padding: 40px;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .result-title {
+            color: var(--secondary-color);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .score-container {
+            display: inline-block;
+            padding: 25px 40px;
+            background: linear-gradient(135deg, #ff7eb9, #a64dff);
+            color: white;
+            border-radius: 20px;
+            margin: 20px 0 30px;
+            box-shadow: 0 10px 25px rgba(166, 77, 255, 0.3);
+        }
+        
+        .score {
+            font-size: 4rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+        
+        .score-text {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        
+        .result-message {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .friendship-level {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        
+        .suggestions {
+            text-align: left;
+            background-color: var(--light-color);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .suggestions h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .suggestions h3 i {
+            margin-right: 10px;
+        }
+        
+        .suggestions ul {
+            padding-left: 20px;
+        }
+        
+        .suggestions li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .restart-btn {
+            margin-top: 30px;
+            background: linear-gradient(to right, #ff9a3d, #ff6f3d);
+            color: white;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 111, 61, 0.4);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+        
+        .heart {
+            color: var(--accent-color);
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* 加载动画 */
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 50px;
+        }
+        
+        .spinner {
+            border: 5px solid rgba(166, 77, 255, 0.2);
+            border-top: 5px solid var(--secondary-color);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-heart"></i> 闺蜜感情测试</h1>
+            <p class="subtitle">50道题揭示你们友谊的深度与默契度</p>
+        </header>
+        
+        <div class="intro">
+            <p>想知道你和闺蜜的友谊有多深厚吗？这个测试将帮助你了解你们的感情深度、默契程度和关系健康度。</p>
+            <p>测试包含 <span class="highlight">50道选择题</span>，完成后会得到详细的友谊分析报告。</p>
+            <p>请根据你和闺蜜的真实情况选择最符合的答案，诚实回答才能得到最准确的结果哦！</p>
+        </div>
+        
+        <div class="test-container" id="testContainer">
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>测试进度</span>
+                    <span class="question-counter">题目 <span id="currentQuestion">1</span>/50</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            
+            <div id="question1" class="question-container active">
+                <!-- 问题将通过JavaScript动态加载 -->
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-prev" id="prevBtn" disabled>
+                    <i class="fas fa-arrow-left"></i> 上一题
+                </button>
+                <button class="btn btn-next" id="nextBtn">
+                    下一题 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+            <h3>正在分析你们的友谊...</h3>
+            <p>请稍候，我们正在为您生成个性化报告</p>
+        </div>
+        
+        <div class="result-container" id="resultContainer">
+            <h2 class="result-title">闺蜜感情测试结果</h2>
+            
+            <div class="score-container">
+                <div class="score" id="finalScore">0</div>
+                <div class="score-text">总分 / 200</div>
+            </div>
+            
+            <div class="friendship-level" id="friendshipLevel"></div>
+            <div class="result-message" id="resultMessage"></div>
+            
+            <div class="suggestions">
+                <h3><i class="fas fa-lightbulb"></i> 友谊提升建议</h3>
+                <ul id="suggestionsList">
+                    <!-- 建议将通过JavaScript动态生成 -->
+                </ul>
+            </div>
+            
+            <button class="btn restart-btn" id="restartBtn">
+                <i class="fas fa-redo"></i> 重新测试
+            </button>
+        </div>
+        
+        <footer>
+            <p>闺蜜感情测试 © 2023 | 本测试仅供娱乐，友谊的真正价值在于彼此的真心付出与陪伴 <span class="heart">❤</span></p>
+            <p>设计：闺蜜友谊研究院 | 测试题基于心理学与友谊研究</p>
+        </footer>
+    </div>
+
+    <script>
+        // 测试题目数据
+        const questions = [
+            {
+                text: "你们认识多久了？",
+                options: [
+                    { text: "不到1年", value: 1 },
+                    { text: "1-3年", value: 2 },
+                    { text: "3-5年", value: 3 },
+                    { text: "5年以上", value: 4 }
+                ]
+            },
+            {
+                text: "你们通常多久联系一次？",
+                options: [
+                    { text: "很少联系，几周或几个月一次", value: 1 },
+                    { text: "几周一次", value: 2 },
+                    { text: "每周几次", value: 3 },
+                    { text: "几乎每天", value: 4 }
+                ]
+            },
+            {
+                text: "你们在一起时最常做什么？",
+                options: [
+                    { text: "各自玩手机，没什么交流", value: 1 },
+                    { text: "逛街、吃饭等日常活动", value: 2 },
+                    { text: "分享心事和秘密", value: 3 },
+                    { text: "一起尝试新事物，创造共同回忆", value: 4 }
+                ]
+            },
+            {
+                text: "当你遇到困难时，你会第一时间告诉她吗？",
+                options: [
+                    { text: "几乎不会，我自己解决", value: 1 },
+                    { text: "可能会，但要看是什么事", value: 2 },
+                    { text: "通常会，她是我倾诉的对象", value: 3 },
+                    { text: "总是会，她是我第一个想到的人", value: 4 }
+                ]
+            },
+            {
+                text: "你们有过争执或矛盾吗？是如何解决的？",
+                options: [
+                    { text: "经常争执，通常冷战收场", value: 1 },
+                    { text: "偶尔争执，需要时间冷静", value: 2 },
+                    { text: "很少争执，会主动沟通解决", value: 3 },
+                    { text: "几乎不争执，有分歧也能很好沟通", value: 4 }
+                ]
+            },
+            {
+                text: "你知道她的生日吗？",
+                options: [
+                    { text: "不记得", value: 1 },
+                    { text: "大概知道月份", value: 2 },
+                    { text: "知道具体日期", value: 3 },
+                    { text: "不仅记得，还会精心准备礼物", value: 4 }
+                ]
+            },
+            {
+                text: "你们有共同的兴趣爱好吗？",
+                options: [
+                    { text: "几乎没有", value: 1 },
+                    { text: "有一两个", value: 2 },
+                    { text: "有几个，经常一起做", value: 3 },
+                    { text: "很多，这是我们友谊的重要部分", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互送礼物吗？",
+                options: [
+                    { text: "几乎不送", value: 1 },
+                    { text: "只在特殊节日送", value: 2 },
+                    { text: "偶尔会送小礼物", value: 3 },
+                    { text: "经常互送，不一定需要特殊理由", value: 4 }
+                ]
+            },
+            {
+                text: "当你取得成就时，她会如何反应？",
+                options: [
+                    { text: "没什么反应，甚至可能嫉妒", value: 1 },
+                    { text: "简单祝贺一下", value: 2 },
+                    { text: "真诚为你高兴", value: 3 },
+                    { text: "比你自己还兴奋，为你骄傲", value: 4 }
+                ]
+            },
+            {
+                text: "你们在一起时，会讨论未来规划吗？",
+                options: [
+                    { text: "几乎不谈", value: 1 },
+                    { text: "偶尔提到", value: 2 },
+                    { text: "会讨论，并给予建议", value: 3 },
+                    { text: "经常讨论，甚至将对方纳入未来计划", value: 4 }
+                ]
+            },
+            {
+                text: "你知道她最害怕什么吗？",
+                options: [
+                    { text: "不知道", value: 1 },
+                    { text: "知道一些表面的", value: 2 },
+                    { text: "知道，这是她告诉我的", value: 3 },
+                    { text: "非常了解，包括她内心深处的恐惧", value: 4 }
+                ]
+            },
+            {
+                text: "你们之间有多少共同的朋友？",
+                options: [
+                    { text: "几乎没有", value: 1 },
+                    { text: "有几个", value: 2 },
+                    { text: "有不少", value: 3 },
+                    { text: "大部分朋友都是共同的", value: 4 }
+                ]
+            },
+            {
+                text: "当她心情不好时，你能察觉到吗？",
+                options: [
+                    { text: "很难察觉，除非她明确说出来", value: 1 },
+                    { text: "有时候能察觉", value: 2 },
+                    { text: "通常能察觉", value: 3 },
+                    { text: "总能敏锐察觉，即使她试图隐藏", value: 4 }
+                ]
+            },
+            {
+                text: "你们会一起旅行吗？",
+                options: [
+                    { text: "从未一起旅行过", value: 1 },
+                    { text: "有过短途的一日游", value: 2 },
+                    { text: "有过几次短途旅行", value: 3 },
+                    { text: "经常一起旅行，甚至有长期的旅行计划", value: 4 }
+                ]
+            },
+            {
+                text: "你们之间有没有只有彼此懂的"梗"或暗号？",
+                options: [
+                    { text: "几乎没有", value: 1 },
+                    { text: "有一两个", value: 2 },
+                    { text: "有不少", value: 3 },
+                    { text: "很多，这是我们独特的交流方式", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互相借钱吗？",
+                options: [
+                    { text: "不会，避免金钱往来", value: 1 },
+                    { text: "小金额会借", value: 2 },
+                    { text: "需要时会借，并按时归还", value: 3 },
+                    { text: "会，彼此信任，不会因为钱影响感情", value: 4 }
+                ]
+            },
+            {
+                text: "你知道她最喜欢的食物是什么吗？",
+                options: [
+                    { text: "不知道", value: 1 },
+                    { text: "知道大概类别", value: 2 },
+                    { text: "知道具体是什么", value: 3 },
+                    { text: "非常清楚，包括她喜欢的餐厅", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互相倾诉感情问题吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "总是会，彼此是感情顾问", value: 4 }
+                ]
+            },
+            {
+                text: "当你需要陪伴时，她会怎么做？",
+                options: [
+                    { text: "通常没空或不愿陪伴", value: 1 },
+                    { text: "如果有空会陪伴", value: 2 },
+                    { text: "尽量抽时间陪伴", value: 3 },
+                    { text: "无论如何都会想办法陪伴", value: 4 }
+                ]
+            },
+            {
+                text: "你们会一起庆祝节日吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "重要的节日会", value: 2 },
+                    { text: "经常一起庆祝", value: 3 },
+                    { text: "大大小小的节日都会一起过", value: 4 }
+                ]
+            },
+            {
+                text: "你知道她的人生目标吗？",
+                options: [
+                    { text: "不知道", value: 1 },
+                    { text: "知道一些", value: 2 },
+                    { text: "比较了解", value: 3 },
+                    { text: "非常清楚，并会支持她实现", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互相提出建设性批评吗？",
+                options: [
+                    { text: "不会，避免冲突", value: 1 },
+                    { text: "很少，除非必要", value: 2 },
+                    { text: "会，为了彼此更好", value: 3 },
+                    { text: "经常，彼此信任所以直言不讳", value: 4 }
+                ]
+            },
+            {
+                text: "你们之间有肢体接触（如拥抱）吗？",
+                options: [
+                    { text: "几乎没有，不习惯", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "很自然，是表达感情的方式", value: 4 }
+                ]
+            },
+            {
+                text: "当她需要帮助时，你会怎么做？",
+                options: [
+                    { text: "视情况而定，可能不会帮", value: 1 },
+                    { text: "在能力范围内帮助", value: 2 },
+                    { text: "尽力帮助", value: 3 },
+                    { text: "无条件提供帮助", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互相关注社交媒体动态吗？",
+                options: [
+                    { text: "几乎不关注", value: 1 },
+                    { text: "偶尔关注", value: 2 },
+                    { text: "经常关注", value: 3 },
+                    { text: "密切关注，是了解彼此的渠道", value: 4 }
+                ]
+            },
+            {
+                text: "你们会一起尝试新事物吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "总是会，喜欢一起探索", value: 4 }
+                ]
+            },
+            {
+                text: "你知道她最珍视的物品是什么吗？",
+                options: [
+                    { text: "不知道", value: 1 },
+                    { text: "大概知道", value: 2 },
+                    { text: "知道", value: 3 },
+                    { text: "非常清楚背后的故事", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互相分享家庭情况吗？",
+                options: [
+                    { text: "几乎不分享", value: 1 },
+                    { text: "会简单提及", value: 2 },
+                    { text: "会分享", value: 3 },
+                    { text: "深入分享，了解彼此家庭", value: 4 }
+                ]
+            },
+            {
+                text: "你们之间有经济往来吗？",
+                options: [
+                    { text: "没有，避免麻烦", value: 1 },
+                    { text: "偶尔有小额往来", value: 2 },
+                    { text: "有，但会算清楚", value: 3 },
+                    { text: "有，彼此信任不计较", value: 4 }
+                ]
+            },
+            {
+                text: "你们会一起度过周末吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "只要有机会就会", value: 4 }
+                ]
+            },
+            {
+                text: "你知道她的星座和血型吗？",
+                options: [
+                    { text: "不知道", value: 1 },
+                    { text: "知道其中一个", value: 2 },
+                    { text: "都知道", value: 3 },
+                    { text: "非常了解，包括性格特点", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互相推荐书籍、电影或音乐吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "经常，这是我们交流的一部分", value: 4 }
+                ]
+            },
+            {
+                text: "你们会一起运动或健身吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "经常，是共同爱好", value: 4 }
+                ]
+            },
+            {
+                text: "你们会记住彼此的纪念日吗？",
+                options: [
+                    { text: "不记得", value: 1 },
+                    { text: "记得重要的", value: 2 },
+                    { text: "大部分记得", value: 3 },
+                    { text: "所有纪念日都记得并庆祝", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互相介绍自己的其他朋友吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "经常，希望朋友能融合", value: 4 }
+                ]
+            },
+            {
+                text: "你们会一起做慈善或志愿活动吗？",
+                options: [
+                    { text: "从未", value: 1 },
+                    { text: "有过一两次", value: 2 },
+                    { text: "偶尔会", value: 3 },
+                    { text: "经常，有共同的价值观", value: 4 }
+                ]
+            },
+            {
+                text: "你们会讨论政治、社会等话题吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "经常，尊重彼此观点", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互相关心健康吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "生病时会关心", value: 2 },
+                    { text: "经常会关心", value: 3 },
+                    { text: "非常关心，督促彼此健康生活", value: 4 }
+                ]
+            },
+            {
+                text: "你们会一起学习新技能吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "经常，喜欢一起成长", value: 4 }
+                ]
+            },
+            {
+                text: "你们之间有竞争关系吗？",
+                options: [
+                    { text: "有，且会影响感情", value: 1 },
+                    { text: "有，但不会影响感情", value: 2 },
+                    { text: "很少有", value: 3 },
+                    { text: "几乎没有，真心为彼此成功高兴", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互相倾诉工作压力吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "总是会，是彼此的减压阀", value: 4 }
+                ]
+            },
+            {
+                text: "你们会一起规划未来吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "经常，有共同的目标", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互相尊重隐私吗？",
+                options: [
+                    { text: "不太尊重，会打探隐私", value: 1 },
+                    { text: "一般尊重", value: 2 },
+                    { text: "比较尊重", value: 3 },
+                    { text: "非常尊重，给予彼此空间", value: 4 }
+                ]
+            },
+            {
+                text: "你们会一起面对困难吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "总是会，是彼此的依靠", value: 4 }
+                ]
+            },
+            {
+                text: "你们之间有信任感吗？",
+                options: [
+                    { text: "几乎没有", value: 1 },
+                    { text: "有一些", value: 2 },
+                    { text: "比较信任", value: 3 },
+                    { text: "完全信任，无话不谈", value: 4 }
+                ]
+            },
+            {
+                text: "你们会互相影响生活习惯吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "经常，彼此成为更好的人", value: 4 }
+                ]
+            },
+            {
+                text: "你们会一起制定目标并互相督促吗？",
+                options: [
+                    { text: "几乎不", value: 1 },
+                    { text: "偶尔会", value: 2 },
+                    { text: "经常会", value: 3 },
+                    { text: "经常，是彼此的动力", value: 4 }
+                ]
+            },
+            {
+                text: "你们会珍惜彼此的友谊吗？",
+                options: [
+                    { text: "不太珍惜", value: 1 },
+                    { text: "一般珍惜", value: 2 },
+                    { text: "比较珍惜", value: 3 },
+                    { text: "非常珍惜，视彼此为人生重要部分", value: 4 }
+                ]
+            },
+            {
+                text: "总的来说，你认为你们的友谊有多深厚？",
+                options: [
+                    { text: "普通朋友", value: 1 },
+                    { text: "好朋友", value: 2 },
+                    { text: "亲密朋友", value: 3 },
+                    { text: "像家人一样", value: 4 }
+                ]
+            }
+        ];
+
+        // 应用状态
+        const state = {
+            currentQuestion: 1,
+            answers: new Array(questions.length).fill(null),
+            totalQuestions: questions.length
+        };
+
+        // DOM元素
+        const testContainer = document.getElementById('testContainer');
+        const resultContainer = document.getElementById('resultContainer');
+        const loader = document.getElementById('loader');
+        const progressFill = document.getElementById('progressFill');
+        const currentQuestionEl = document.getElementById('currentQuestion');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // 初始化应用
+        function init() {
+            renderQuestion(state.currentQuestion);
+            updateProgress();
+            updateNavigationButtons();
+            
+            // 事件监听
+            prevBtn.addEventListener('click', goToPreviousQuestion);
+            nextBtn.addEventListener('click', goToNextQuestion);
+            restartBtn.addEventListener('click', restartTest);
+        }
+
+        // 渲染题目
+        function renderQuestion(questionNumber) {
+            const questionContainer = document.getElementById(`question${questionNumber}`);
+            
+            // 如果容器不存在，创建它
+            if (!questionContainer) {
+                const newContainer = document.createElement('div');
+                newContainer.id = `question${questionNumber}`;
+                newContainer.className = 'question-container';
+                document.querySelector('.progress-container').insertAdjacentElement('afterend', newContainer);
+                testContainer.insertBefore(newContainer, document.querySelector('.navigation'));
+            }
+            
+            const questionIndex = questionNumber - 1;
+            const question = questions[questionIndex];
+            
+            // 构建题目HTML
+            let optionsHtml = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            question.options.forEach((option, index) => {
+                const isSelected = state.answers[questionIndex] === option.value;
+                optionsHtml += `
+                    <div class="option ${isSelected ? 'selected' : ''}" data-value="${option.value}">
+                        <span class="option-letter">${letters[index]}</span>
+                        <span class="option-text">${option.text}</span>
+                    </div>
+                `;
+            });
+            
+            const questionHtml = `
+                <div class="question-number">第 ${questionNumber} 题</div>
+                <div class="question-text">${question.text}</div>
+                <div class="options-container">
+                    ${optionsHtml}
+                </div>
+            `;
+            
+            const container = document.getElementById(`question${questionNumber}`);
+            container.innerHTML = questionHtml;
+            
+            // 显示当前题目容器
+            document.querySelectorAll('.question-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            container.classList.add('active');
+            
+            // 添加选项点击事件
+            container.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    selectOption(questionIndex, parseInt(this.getAttribute('data-value')));
+                });
+            });
+            
+            // 更新进度
+            updateProgress();
+            updateNavigationButtons();
+        }
+
+        // 选择选项
+        function selectOption(questionIndex, value) {
+            state.answers[questionIndex] = value;
+            
+            // 更新UI显示选择
+            const options = document.querySelectorAll(`#question${questionIndex + 1} .option`);
+            options.forEach(option => {
+                const optionValue = parseInt(option.getAttribute('data-value'));
+                if (optionValue === value) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            updateNavigationButtons();
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const progressPercentage = (state.currentQuestion / state.totalQuestions) * 100;
+            progressFill.style.width = `${progressPercentage}%`;
+            currentQuestionEl.textContent = state.currentQuestion;
+        }
+
+        // 更新导航按钮状态
+        function updateNavigationButtons() {
+            // 上一题按钮
+            prevBtn.disabled = state.currentQuestion === 1;
+            
+            // 下一题/提交按钮
+            const isLastQuestion = state.currentQuestion === state.totalQuestions;
+            const isCurrentAnswered = state.answers[state.currentQuestion - 1] !== null;
+            
+            if (isLastQuestion) {
+                nextBtn.innerHTML = '提交测试 <i class="fas fa-paper-plane"></i>';
+                nextBtn.className = 'btn btn-submit';
+                nextBtn.disabled = !isCurrentAnswered;
+            } else {
+                nextBtn.innerHTML = '下一题 <i class="fas fa-arrow-right"></i>';
+                nextBtn.className = 'btn btn-next';
+                nextBtn.disabled = !isCurrentAnswered;
+            }
+        }
+
+        // 上一题
+        function goToPreviousQuestion() {
+            if (state.currentQuestion > 1) {
+                state.currentQuestion--;
+                renderQuestion(state.currentQuestion);
+            }
+        }
+
+        // 下一题/提交
+        function goToNextQuestion() {
+            const isLastQuestion = state.currentQuestion === state.totalQuestions;
+            
+            if (!isLastQuestion) {
+                state.currentQuestion++;
+                renderQuestion(state.currentQuestion);
+            } else {
+                submitTest();
+            }
+        }
+
+        // 提交测试
+        function submitTest() {
+            // 检查是否所有题目都已回答
+            const unanswered = state.answers.filter(answer => answer === null).length;
+            if (unanswered > 0) {
+                alert(`您还有 ${unanswered} 道题目未回答，请完成所有题目后再提交。`);
+                return;
+            }
+            
+            // 显示加载动画
+            testContainer.style.display = 'none';
+            loader.style.display = 'block';
+            
+            // 模拟计算结果的延迟
+            setTimeout(() => {
+                loader.style.display = 'none';
+                resultContainer.style.display = 'block';
+                showResults();
+            }, 1500);
+        }
+
+        // 显示结果
+        function showResults() {
+            // 计算总分
+            const totalScore = state.answers.reduce((sum, answer) => sum + answer, 0);
+            const maxScore = state.totalQuestions * 4;
+            
+            // 显示分数
+            document.getElementById('finalScore').textContent = totalScore;
+            
+            // 根据分数确定友谊等级
+            let friendshipLevel, message, suggestions;
+            
+            if (totalScore <= 100) {
+                friendshipLevel = "普通闺蜜";
+                message = "你们的友谊还处于基础阶段，彼此了解还不够深入。可能因为认识时间不长，或者缺乏深度交流。但不要灰心，每段深厚的友谊都是从普通朋友开始的！";
+                suggestions = [
+                    "增加见面和交流频率，多了解彼此的生活",
+                    "尝试一起做一些有趣的事情，创造共同回忆",
+                    "学会主动分享自己的感受和想法",
+                    "记得重要的日子，送上小祝福或礼物"
+                ];
+            } else if (totalScore <= 150) {
+                friendshipLevel = "好朋友";
+                message = "你们已经是很好的朋友了！彼此有一定的了解和信任，会分享心事，也会互相支持。你们的友谊有很好的基础，只需要更多的时间和经历来加深连接。";
+                suggestions = [
+                    "尝试进行更深入的交流，了解彼此的价值观和人生目标",
+                    "计划一次短途旅行，创造独特的共同经历",
+                    "在对方需要时提供更具体的帮助和支持",
+                    "一起学习新技能或培养共同爱好"
+                ];
+            } else if (totalScore <= 180) {
+                friendshipLevel = "亲密闺蜜";
+                message = "恭喜！你们已经是亲密无间的闺蜜了！彼此高度信任，能够分享最私密的想法和感受。你们互相支持，共同成长，是非常珍贵的友谊关系。";
+                suggestions = [
+                    "继续保持这种深度沟通，不要因为忙碌而疏远",
+                    "考虑一起制定和实现某些共同目标",
+                    "在重要决策上互相征求意见和支持",
+                    "定期反思和表达对彼此友谊的感激"
+                ];
+            } else {
+                friendshipLevel = "灵魂闺蜜";
+                message = "太棒了！你们是真正的灵魂闺蜜！你们的友谊已经超越了普通朋友关系，达到了家人般的亲密程度。彼此完全信任、理解和支持，是人生中不可多得的珍贵关系。";
+                suggestions = [
+                    "你们的友谊已经很完美，继续保持现在的相处模式",
+                    "考虑一起做一些有意义的事情，如慈善或创业",
+                    "将彼此纳入未来的长期人生规划中",
+                    "记录你们的友谊故事，创造永恒的回忆"
+                ];
+            }
+            
+            // 显示结果
+            document.getElementById('friendshipLevel').textContent = friendshipLevel;
+            document.getElementById('resultMessage').textContent = message;
+            
+            // 显示建议
+            const suggestionsList = document.getElementById('suggestionsList');
+            suggestionsList.innerHTML = '';
+            suggestions.forEach(suggestion => {
+                const li = document.createElement('li');
+                li.textContent = suggestion;
+                suggestionsList.appendChild(li);
+            });
+            
+            // 滚动到结果区域
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 重新开始测试
+        function restartTest() {
+            // 重置状态
+            state.currentQuestion = 1;
+            state.answers = new Array(questions.length).fill(null);
+            
+            // 隐藏结果，显示测试
+            resultContainer.style.display = 'none';
+            testContainer.style.display = 'block';
+            
+            // 重新渲染第一题
+            renderQuestion(1);
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 初始化应用
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
